@@ -1,0 +1,27 @@
+{
+  "name": "video-notes",
+  "version": "0.2.0",
+  "description": "Turn video and audio sources into Markdown and HTML notes from the command line",
+  "type": "module",
+  "bin": {
+    "video-notes": "dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "marked": "^18.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.1.2"
+  }
+}
