@@ -1,6 +1,6 @@
 {
   "name": "video-notes",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn video and audio sources into Markdown and HTML notes from the command line",
   "type": "module",
   "bin": {

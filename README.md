@@ -156,7 +156,7 @@ node /Users/heleyang/Movies/bilibili/video-notes/dist/bin.js \
 1. **字幕优先**：先试手动字幕，再试自动字幕；不下载视频本体。B 站字幕常要求登录，遇到 `Subtitles are only available when logged in` 时用 `--cookies-from-browser chrome`。
 2. **音频兜底**：没有可用字幕时只下 `bestaudio/best`，ffmpeg 转为 16 kHz 单声道 32 kbps MP3。
 3. **STT 后端**：
-   - `auto`：配置了 `VIDEO_NOTES_STT_MODEL`（或 `--stt-model`）→ 调用 OpenAI 兼容 `/audio/transcriptions`；长音频按 `--stt-chunk-seconds`（默认 100 秒）切片后顺序转写并拼接。
+   - `auto`：配置了 `VIDEO_NOTES_STT_MODEL`（或 `--stt-model`）→ 调用 OpenAI 兼容 `/audio/transcriptions`；长音频按 `--stt-chunk-seconds`（默认 100 秒）切片，切点优先吸附到目标附近 ±10 秒内的静音停顿，重编码后顺序转写；多片转写稿会标注每片起始 `[MM:SS]`。
    - `--stt-backend none`：完全禁用转写，仅接受字幕/转写文件输入。
    - 不再内置本地 Whisper；需要离线转写时请在网关侧提供 OpenAI 兼容的转写模型。
 4. **长转写稿**：超过 `--max-transcript-chars` 时按段落/句子边界切片（带少量重叠），逐段提取后再合并去重。
@@ -194,7 +194,7 @@ video-notes doctor
 
 ## 已知限制
 
-- 云端 STT 分片后按顺序拼接文本，不带逐句时间戳；字幕转写保留 `[MM:SS]` 时间戳。
+- 云端 STT 多分片转写稿只按分片标注起始 `[MM:SS]`，片内没有逐句时间戳；若连续语音在目标切点附近没有可用停顿，仍会回退到固定切点。字幕转写保留逐条 `[MM:SS]` 时间戳。
 - 默认只处理单个视频，不展开播放列表/合集。
 - HTML 由模型生成的 Markdown 渲染而来，已做标签/属性/链接协议白名单过滤（禁止脚本、事件属性、`javascript:`/`data:`/`vbscript:` 等），但仍建议只对自己信任的模型输出打开。
 - 不做画面理解（OCR、截图、多模态），只基于字幕/语音转写。
